@@ -11,12 +11,12 @@
 - **通用**：一个模块覆盖所有桌面，运行时用当前进程包名自检，不维护包名白名单。
 - **只影响桌面**：进程内找不到自己的 HOME Activity 就直接 no-op，普通 App 即使被误勾选也不会被伪造。
 - **覆盖多条默认桌面判定路径**：`RoleManager` 角色查询、`ApplicationPackageManager` 的 `resolve*` / `queryIntentActivities*` / `getHomeActivities`，含 API 33+ 的 `ResolveInfoFlags` 重载与 `*AsUser` 变体。
-- **LSPosed 推荐作用域**：Manifest 声明 `xposedscope` 指向资源数组，内置主流桌面（含 AOSP / Pixel / 各 ROM / 第三方）包名，LSPosed 会置顶标「Recommended」。内置 84 个包名。
-- **小**：R8 压缩 + v1 签名，APK 约 10.5 KB。
+- **LSPosed 推荐作用域**：Manifest 声明 `xposedscope` 指向资源数组，内置主流桌面（含 AOSP / Pixel / 各 ROM / 第三方）包名，LSPosed 会置顶标「Recommended」。内置 53 个第三方桌面包名，不含系统自带桌面。
+- **小**：R8 压缩 + v1 签名，APK 约 9.3 KB。
 
 ## 安装与用法（LSPosed / root）
 
-1. 下载并安装 `nohome-1.0.4.apk`（见 Releases）。
+1. 下载并安装 `nohome-1.0.5.apk`（见 Releases）。
 2. 在 LSPosed 里启用模块。作用域里勾选要伪装的桌面——已内置主流桌面的推荐勾选，选你的桌面即可，多桌面可多选。
 3. 强制停止该桌面，再重新打开。
 
@@ -28,7 +28,7 @@
 
 ## 推荐作用域
 
-内置 84 个包名：AOSP / 类原生 5、国产 ROM 19（小米/POCO、华为、荣耀、OPPO、一加、realme、vivo/iQOO、魅族、中兴/努比亚、传音、联想、TCL、金立、锤子）、海外厂商 7（三星、索尼、LG、华硕、Nothing、摩托罗拉、诺基亚）、第三方桌面 53（Nova、Niagara、Lawnchair、Smart、Kvaesitso、Neo、Total、Apex、ADW、Evie、KISS、AIO、Microsoft、GO、TSF、Solo、APUS、Holo、Atom、CM、Next、Ratio、Before、Stario、Hyperion、Action、Pear、Yandex、Shade、OpenLauncher 等）。
+内置 53 个包名，**只收第三方桌面**（Nova、Niagara、Lawnchair、Smart、Kvaesitso、Neo、Total、Apex、ADW、Evie、KISS、AIO、Microsoft、GO、TSF、Solo、APUS、Holo、Atom、CM、Next、Ratio、Before、Stario、Hyperion、Action、Pear、Yandex、Shade、OpenLauncher 等）；系统自带 / ROM 内置桌面已全部移除。
 
 推荐项在作用域列表里置顶并标「Recommended」；如果你**从未保存过**这个模块的作用域，会预填进待勾选列表；保存过就只高亮，不会覆盖你的选择。
 
@@ -40,8 +40,8 @@
 
 ## 校验
 
-- APK 10,755 B，versionCode 5 / versionName 1.0.4，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
-- SHA-256：`a814e7d9a8c886e15d978c8d36ae51d740c7e4394eb47446e0ef0f7471c80b35`
+- APK 9,489 B，versionCode 6 / versionName 1.0.5，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
+- SHA-256：`fb4fcbcb9078b5e4448187f388410acea1d1d335026e1f59c69d1e7896111bc0`
 - 连续两次构建哈希一致；构建可复现（固定时间戳、R8 压缩，同输入同 SHA-256）。
 
 ## 安全
