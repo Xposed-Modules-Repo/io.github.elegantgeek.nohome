@@ -16,7 +16,7 @@
 
 ## 安装与用法（LSPosed / root）
 
-1. 下载并安装 `nohome-1.0.3.apk`（见 Releases）。
+1. 下载并安装 `nohome-1.0.4.apk`（见 Releases）。
 2. 在 LSPosed 里启用模块。作用域里勾选要伪装的桌面——已内置主流桌面的推荐勾选，选你的桌面即可，多桌面可多选。
 3. 强制停止该桌面，再重新打开。
 
@@ -40,8 +40,8 @@
 
 ## 校验
 
-- APK 10,737 B，versionCode 4 / versionName 1.0.3，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
-- SHA-256：`ce91cb12bdeb7970ed6deba93cec06ab04a4ca8d2ac1bd4b82af8e6ac47f9891`
+- APK 10,755 B，versionCode 5 / versionName 1.0.4，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
+- SHA-256：`a814e7d9a8c886e15d978c8d36ae51d740c7e4394eb47446e0ef0f7471c80b35`
 - 连续两次构建哈希一致；构建可复现（固定时间戳、R8 压缩，同输入同 SHA-256）。
 
 ## 安全
