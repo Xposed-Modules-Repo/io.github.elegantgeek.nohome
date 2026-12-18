@@ -11,7 +11,7 @@
 - **通用**：一个模块覆盖所有桌面，运行时用当前进程包名自检，不维护包名白名单。
 - **只影响桌面**：进程内找不到自己的 HOME Activity 就直接 no-op，普通 App 即使被误勾选也不会被伪造。
 - **覆盖多条默认桌面判定路径**：`RoleManager` 角色查询、`ApplicationPackageManager` 的 `resolve*` / `queryIntentActivities*` / `getHomeActivities`，含 API 33+ 的 `ResolveInfoFlags` 重载与 `*AsUser` 变体。
-- **LSPosed 推荐作用域**：Manifest 声明 `xposedscope` 指向资源数组，内置主流桌面（含 AOSP / Pixel / 各 ROM / 第三方）包名，LSPosed 会置顶标「Recommended」。内置 53 个第三方桌面包名，不含系统自带桌面。
+- **LSPosed 推荐作用域**：Manifest 声明 `xposedscope` 指向资源数组，内置主流**第三方**桌面包名，LSPosed 会置顶标「Recommended」。内置 53 个第三方桌面包名，不含系统自带桌面。
 - **小**：R8 压缩 + v1 签名，APK 约 9.3 KB。
 
 ## 安装与用法（LSPosed / root）
