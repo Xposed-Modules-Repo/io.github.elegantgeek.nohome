@@ -10,13 +10,13 @@
 
 - **通用**：一个模块覆盖所有桌面，运行时用当前进程包名自检，不维护包名白名单。
 - **只影响桌面**：进程内找不到自己的 HOME Activity 就直接 no-op，普通 App 即使被误勾选也不会被伪造。
-- **覆盖多条默认桌面判定路径**：`RoleManager` 角色查询、`ApplicationPackageManager` 的 `resolve*` / `queryIntentActivities*` / `getHomeActivities`，含 API 33+ 的 `ResolveInfoFlags` 重载与 `*AsUser` 变体。
+- **覆盖多条默认桌面判定路径**：`RoleManager` 角色查询、`ApplicationPackageManager` 的 `resolve*` / `queryIntentActivities*` / `getHomeActivities`，含 API 33+ 的 `ResolveInfoFlags` 重载与 `*AsUser` 变体、`Settings.Secure` 的 `home` 键。
 - **LSPosed 推荐作用域**：Manifest 声明 `xposedscope` 指向资源数组，内置主流**第三方**桌面包名，LSPosed 会置顶标「Recommended」。内置 53 个第三方桌面包名，不含系统自带桌面。
-- **小**：R8 压缩 + v1 签名，APK 约 9.3 KB。
+- **小**：R8 压缩 + v1 签名，APK 约 9.5 KB。
 
 ## 安装与用法（LSPosed / root）
 
-1. 下载并安装 `nohome-1.0.5.apk`（见 Releases）。
+1. 下载并安装 `nohome-1.0.6.apk`（见 Releases）。
 2. 在 LSPosed 里启用模块。作用域里勾选要伪装的桌面——已内置主流桌面的推荐勾选，选你的桌面即可，多桌面可多选。
 3. 强制停止该桌面，再重新打开。
 
@@ -35,13 +35,13 @@
 ## 兼容性
 
 - 最低 Android 8.0（API 26）；`targetSdk 29`、v1-only 签名（为最小体积做的取舍，不影响 LSPosed / LSPatch 加载；不适合上 Google Play）。
-- 已在 OnePlus 13 / Android 17 / LSPosed 2.2.2 上验证模块加载与桌面识别；不同 OEM、不同桌面可能走私有判定路径，弹窗还在就带日志反馈。
+- 在 OnePlus 13 / Android 17 / LSPosed 2.2.2 上定位并修复过 1.0.1 的加载失败；1.0.2 起的修复版待该机日志确认（`logcat` 出现 `NoHome: loaded in <桌面包名>` 即生效）。不同 OEM、不同桌面可能走私有判定路径，弹窗还在就带日志反馈。
 - 隐藏 API（`getHomeActivities`、`*AsUser`）在部分 ROM 上可能装不上 Hook，日志里会有 `hook ... failed`，主路径（`resolveActivity` / `queryIntentActivities`）不受影响。
 
 ## 校验
 
-- APK 9,489 B，versionCode 6 / versionName 1.0.5，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
-- SHA-256：`fb4fcbcb9078b5e4448187f388410acea1d1d335026e1f59c69d1e7896111bc0`
+- APK 9,696 B，versionCode 7 / versionName 1.0.6，v1 签名、zipalign、非 debuggable、无权限、无导出组件、无 native 代码。
+- SHA-256：`2dd8f9c841f87c6e9fb84e427db31bc017224e75e3ceba235c6f71852defe58d`
 - 连续两次构建哈希一致；构建可复现（固定时间戳、R8 压缩，同输入同 SHA-256）。
 
 ## 安全
